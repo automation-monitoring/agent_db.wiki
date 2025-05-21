@@ -1,1 +1,1 @@
-Welcome to the agent_db wiki!
+[Getting started](Getting-started)
