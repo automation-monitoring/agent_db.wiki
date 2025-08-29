@@ -1,4 +1,6 @@
-Agent DB Wiki
+# Agent DB Wiki
+[Getting started](Getting-started)
 
-# Backends
+
+## Backends
 - [MSSQL](MSSQL)
