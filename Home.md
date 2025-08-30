@@ -1,9 +1,8 @@
-Agent DB is a Database Special Agent for `checkmk`!
+# Agent DB - Database Special Agent for checkmk
 
-The intention behind the development is to change the way how the monitoring data is gathered from the databases. In a checkmk enterprise setup the executed SQL statements or database commands are shipped within the checkmk agent plugins to the database servers. 
+## Intention
+It was developed with the intention of changing the way monitoring data is collected from databases. In a checkmk enterprise environment, the executed SQL statements or database commands are sent to the database servers within the checkmk agent plugins.
 
-That requires a checkmk agent is running on the database server, mostly with permissions to query all databases running on that server. The management of these permissions can be really challenging.
+This requires a checkmk agent to be running on the database server, which usually has permissions to query all databases running on that server. Managing these permissions can be a real challenge.
 
-In some environments this way of access via local plugin is completely prohibited by compliance policies. In that case DBAs are providing only access for a dedicated monitoring user via TCP to their database.
-
- 
+In some environments, this type of access via a local plugin is completely prohibited due to compliance policies. In this case, DBAs only grant a dedicated monitoring user access to their database via TCP.
