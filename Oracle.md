@@ -1,0 +1,27 @@
+# Example Environment Sketch
+TODO: Create a sketch
+
+# Prepare Oracle Database
+Create a monitoring user and grant permissions
+
+1. Save or copy the following script
+```sql
+SELECT NAME FROM v$database;
+CREATE USER "checkmk" PROFILE "DEFAULT"
+IDENTIFIED BY "myStrongPWx1" DEFAULT TABLESPACE "USERS"
+TEMPORARY TABLESPACE "TEMP"
+ACCOUNT UNLOCK;
+
+GRANT SELECT ANY DICTIONARY TO "checkmk";
+GRANT SELECT ANY TABLE TO "checkmk";
+GRANT CREATE SESSION TO "checkmk";
+GRANT CONNECT TO "checkmk";
+exit;
+```
+
+2. Provide the script to your DBA or if you have the permissions execute the script via sqlplus from cmd
+
+Example: Please adjust
+```cmd
+sqlplus sys/test1@//localhost/XEPDB1 as sysdba @/tmp/create_monitoring_user.sql
+```
