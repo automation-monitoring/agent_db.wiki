@@ -3,4 +3,5 @@
 
 ### Create a user for the database backend you would like to monitor
 - [MSSQL](MSSQL#Prepare-MSSQL-Database)
+- [Oracle](Oracle#Prepare-Database)
 
