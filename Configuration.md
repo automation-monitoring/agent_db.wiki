@@ -8,5 +8,7 @@
 - TODO: Postgres
 
 ## Create a Checkmk Setup Rule
+![image](https://github.com/user-attachments/assets/1671c86d-d3d7-45d8-a25b-b8f5d9f8def2)
+
 
 
