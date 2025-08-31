@@ -1,7 +1,7 @@
-# Example Environment Sketch
+## Example Environment Sketch
 TODO: Create a sketch
 
-# Prepare Oracle Database
+## Prepare Database
 Create a monitoring user and grant permissions
 
 1. Save or copy the following script and change `MyStrongPW` to your own `StrongPW`
