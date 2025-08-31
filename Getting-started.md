@@ -12,3 +12,13 @@ After installation and activation the Ruleset can be found in `Setup` by typing 
 # Provide Main Config
 Agent DB has a main config file which is needed to define basic configuration.
 
+Login via ssh to your Checkmk Site. Important use the Site
+```bash
+if [ -z "$OMD_SITE" ]; then
+    echo -e "\nPlease download the config within a checkmk site.\n  ---> login as site user and try again!"
+else
+    wget -O ~/etc/agent_db.yml https://github.com/automation-monitoring/agent_db/raw/refs/heads/main/etc/agent_db.yml
+fi
+```
+
+If the Checkmk site does not have Internet access, download the file from Github and copy it manually via scp to the Checkmk server to `~/etc/agent_db.yml`
