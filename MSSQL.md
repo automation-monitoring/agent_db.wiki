@@ -1,5 +1,5 @@
 ## Example Environment Sketch
-<img width="1169" height="690" alt="mssql_environment_sketch-High Availability Setup drawio" src="https://github.com/user-attachments/assets/f499348a-eff8-435a-ad4d-2720b78665e9" />
+<img width="818" height="483" alt="mssql_environment_sketch-High Availability Setup drawio" src="https://github.com/user-attachments/assets/f499348a-eff8-435a-ad4d-2720b78665e9" />
 
 ## Prepare Database
 Create a monitoring user and grant permissions
@@ -23,6 +23,17 @@ Execute the script via SQL Server Management Studio or sqlcmd
 ```cmd
 sqlcmd -S <dbserver> -U SA -I create_monitoring_user.sql
 ```
+
+## Basic Ruleset
+With this rule you can set up a basic MSSQL Monitoring.
+
+<img width="589" height="582" alt="image" src="https://github.com/user-attachments/assets/5c01bf0a-044f-425e-a229-666050a3d6ca" />
+
+<img width="1358" height="621" alt="image" src="https://github.com/user-attachments/assets/424bc85d-f2f1-4a3d-beb1-5dc569b14daa" />
+
+
+## Standard Ruleset
+
 
 ## Monitor a specific MSSQL named instance
 For the `MSSQL` backend is an additional field in the checkmk GUI Rule definition available called -> `Instance`
