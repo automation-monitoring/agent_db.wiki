@@ -4,11 +4,11 @@ TODO: Create a sketch
 # Prepare Oracle Database
 Create a monitoring user and grant permissions
 
-1. Save or copy the following script
+1. Save or copy the following script and change `MyStrongPW` to your own `StrongPW`
 ```sql
 SELECT NAME FROM v$database;
 CREATE USER "checkmk" PROFILE "DEFAULT"
-IDENTIFIED BY "myStrongPWx1" DEFAULT TABLESPACE "USERS"
+IDENTIFIED BY "MyStrongPW" DEFAULT TABLESPACE "USERS"
 TEMPORARY TABLESPACE "TEMP"
 ACCOUNT UNLOCK;
 
