@@ -19,7 +19,7 @@ GRANT CONNECT TO "checkmk";
 exit;
 ```
 
-2. Provide the script to your DBA or if you have the permissions execute the script via sqlplus from cmd
+2. Pass the script on to your DBA or, if you have permission and the appropriate authorisations, run it via sqlplus from cmd:
 
 Example: Please adjust
 ```cmd
