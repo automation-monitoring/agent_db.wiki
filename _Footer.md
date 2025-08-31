@@ -1,1 +1,1 @@
-[Getting started](Getting-started) [Configuration](Configuration)
+[Getting started](Getting-started) -> [Configuration](Configuration)
