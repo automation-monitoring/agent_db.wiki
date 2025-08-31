@@ -1,7 +1,7 @@
-# Example Environment Sketch
+## Example Environment Sketch
 <img width="1169" height="690" alt="mssql_environment_sketch-High Availability Setup drawio" src="https://github.com/user-attachments/assets/f499348a-eff8-435a-ad4d-2720b78665e9" />
 
-# Prepare MSSQL Database
+## Prepare Database
 Create a monitoring user and grant permissions
 
 1. Save or copy the following script and change `MyStrongPW` to your own `StrongPW`
@@ -24,7 +24,7 @@ Execute the script via SQL Server Management Studio or sqlcmd
 sqlcmd -S <dbserver> -U SA -I create_monitoring_user.sql
 ```
 
-# Monitor a specific MSSQL named instance
+## Monitor a specific MSSQL named instance
 For the `MSSQL` backend is an additional field in the checkmk GUI Rule definition available called -> `Instance`
  
 In most cases it is not necessary to define a named instance, but if you like to monitor a db-host with several named instances you can define the instance here. 
