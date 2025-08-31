@@ -4,7 +4,7 @@
 # Prepare MSSQL Database
 Create a monitoring user and grant permissions
 
-1. Save or copy the following script
+1. Save or copy the following script and change `MyStrongPW` to your own `StrongPW`
 ```sql
 -- Create a new SQL Server authenticated user
 CREATE LOGIN checkmk WITH PASSWORD = 'MyStrongPW';
