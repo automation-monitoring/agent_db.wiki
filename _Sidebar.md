@@ -3,6 +3,7 @@
 - [Basic Configuration](Configuration)
 
 ## Extended Configuration
+- Host Configuration
 - Main Config File Structure
 - Statement Packages
 - Execution Scope
