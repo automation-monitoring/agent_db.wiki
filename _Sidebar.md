@@ -3,6 +3,10 @@
 - [Basic Configuration](Configuration)
 
 ## Extended Configuration
+- Main Config File Structure
+- Statement Packages
+- Execution Scope
+- Integrate CustomSQLs
 
 ## Database Backends
 - [MSSQL](MSSQL)
