@@ -4,7 +4,7 @@
 
 ## Extended Configuration
 - Host Configuration
-- Main Config File Structure
+- Config File Structure
 - Statement Packages
 - Execution Scope
 - Integrate CustomSQLs
