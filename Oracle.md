@@ -23,5 +23,5 @@ exit;
 
 Example: Please adjust
 ```cmd
-sqlplus sys/test1@//localhost/XEPDB1 as sysdba @/tmp/create_monitoring_user.sql
+sqlplus sys@//localhost/XEPDB1 as sysdba @/tmp/create_monitoring_user.sql
 ```
