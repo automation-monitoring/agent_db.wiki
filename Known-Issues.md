@@ -3,3 +3,9 @@
 ```
 
 Fix: 
+
+
+```
+🔴 [special_db]: Agent exited with code 1: TypeError: 'NoneType' object is not subscriptable
+```
+
