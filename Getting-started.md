@@ -1,9 +1,26 @@
-## Download
+## Download & Install MKP
+
+### CMK Enterprise via GUI
 Download current MKP Version from GitHub 
 [mkps](https://github.com/automation-monitoring/agent_db/tree/main/mkps)
-
-## Install
 >Upload -> Enable -> Activate MKP within Checkmk
+
+or install via CMD!
+
+### CMK Raw or Enterprise via CMD
+
+Install agent_db
+```bash
+agent_db_version=0.9.45
+cd ~/tmp;curl -L -O https://github.com/automation-monitoring/agent_db/raw/refs/heads/main/mkps/agent_db-$agent_db_version.mkp
+mkp add agent_db-$agent_db_version.mkp
+mkp enable agent_db $agent_db_version
+```
+
+Reload Core + Site Apache
+```bash
+cmk -R;omd reload apache
+```
 
 ## Validate 
 After installation and activation the Ruleset should be found in `Setup` by typing `Database Special` or `Agent DB`
