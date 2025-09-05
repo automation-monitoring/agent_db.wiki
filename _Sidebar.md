@@ -2,6 +2,9 @@
 - [Getting started](Getting-started)
 - [Basic Configuration](Configuration)
 
+## Getting started examples
+
+
 ## Extended Configuration
 - Host Configuration
 - Config File Structure
