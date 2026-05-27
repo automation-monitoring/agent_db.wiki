@@ -8,8 +8,8 @@
 ## Extended Configuration
 - Host Configuration
 - Config File Structure
-- Statement Packages
 - Execution Scope
+- [Statement Packages](statement-packages)
 - [Custom SQL](custom-sql)
 
 ## Database Backends
