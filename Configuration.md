@@ -3,9 +3,9 @@
 
 ### Create a user for the database backend you would like to monitor
 - [MSSQL](MSSQL#Prepare-Database)
-- TODO: MySQL
+- [MySQL/MariaDB](MySQL#prepare-database)
 - [Oracle](Oracle#Prepare-Database)
-- TODO: Postgres
+- PostgreSQL
 
 ## Add DB Host(s) to your checkmk environment
 If you have the host already configured skip this step.
