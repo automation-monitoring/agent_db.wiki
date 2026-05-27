@@ -10,7 +10,7 @@
 - Config File Structure
 - Statement Packages
 - Execution Scope
-- [Custom SQL](Custom SQL)
+- [Custom SQL](CustomSQL)
 
 ## Database Backends
 - [MSSQL](MSSQL)
