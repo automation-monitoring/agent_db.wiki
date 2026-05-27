@@ -1,6 +1,6 @@
 This feature is very useful when developing your own Checkmk plugin would be too much work and you only need to interpret the results of a simple SQL query. The supported data types are `number` and `string`.
 
-## Create and save SQL statements
+## Add your own statements
 The custom SQL statements must be saved as `.sql` files on the file system.
 
 ```bash
