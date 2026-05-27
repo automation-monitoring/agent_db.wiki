@@ -2,15 +2,11 @@
 - [Getting started](Getting-started)
 - [Basic Configuration](Configuration)
 
-## Getting started examples
-
-
 ## Extended Configuration
-- Host Configuration
-- Config File Structure
-- Execution Scope
+- [Connection String](connection-string)
 - [Statement Packages](statement-packages)
 - [Custom SQL](custom-sql)
+- Execution Scope
 
 ## Database Backends
 - [MSSQL](MSSQL)
