@@ -1,7 +1,7 @@
 This feature is very useful when developing your own Checkmk plugin would be too much work and you only need to interpret the results of a simple SQL query. The supported data types are `number` and `string`.
 
 ## Add your own statements
-The custom SQL statements must be saved as `.sql` files on the file system.
+Place your custom SQL statements as  `.sql` files in the corresponding backend folder.
 
 ```bash
 ~/local/share/check_mk/agents/db/
@@ -21,16 +21,16 @@ Example of the directory structure:
 │   ├── oracle_my_custom_string_query.sql
 ```
 
-## Configure settings in agent_db.yml
+## Configure Statements in agent_db.yml
 To declare a statement as custom SQL, several parameters are required.
 
 ### Required parameters
 | Paramater | Values | Description |
 | ------ | ------ | ------ |
 | check_header | custom_sql | Declares the statement as custom SQL |
-| item | itemname | Used to generate the service name, e.g., `MSSQL Custom itemname` |
+| item | itemname | Will be used to create the Checkmk Service Name e.g., `MSSQL Custom itemname` |
 
-Checkmk can now recognize the new custom SQL check(s). As a result, the check is always OK. The full JSON is displayed in the check output and can be used for troubleshooting or analysis.
+Checkmk can now recognize the new custom SQL check(s). As a result, the check is always OK. In the Check details , the full JSON will be displayed and can be used for debugging or analysis.
 
 ```bash
 {'backend': 'mssql',
@@ -48,7 +48,7 @@ Checkmk can now recognize the new custom SQL check(s). As a result, the check is
 | Paramater | Values | Description |
 | ------ | ------ | ------ |
 | type | number/string | Defines the logic used within the check_plugin. If it is not set or is unknown, the default logic is used |
-| metric | metricname | The name of the metric, which is also displayed in the RRD Graphs |
+| metric | metricname | Name of the metric used within Checkmk, also shown in the rrd graphs |
 | unit| unitname | Used in the Service Summary |
 
 <details>
