@@ -47,4 +47,9 @@ else
 fi
 ```
 
-If the Checkmk site does not have Internet access, download the file from Github and copy it manually via scp to the Checkmk server to `~/etc/agent_db.yml`
+If the Checkmk site does not have Internet access, download the file from Github and copy it manually via scp to the Checkmk server to `~/etc/agent_db.yml`. In a setup with distributed monitoring, use the following approach:
+
+1. Move the `agent_db.yml` file from `~/etc` to `{$OMD_ROOT}/local/share/check_mk/agents/db`
+2. Create a symlink in `~/etc` that points to the statement folder
+
+💡 Now, every time you run `Activate Changes` the new version will be synchronized with the corresponding remote nodes, provided that any changes have been made.
