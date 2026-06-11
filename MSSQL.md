@@ -2,7 +2,8 @@
 <img width="818" height="483" alt="mssql_environment_sketch-High Availability Setup drawio" src="https://github.com/user-attachments/assets/f499348a-eff8-435a-ad4d-2720b78665e9" />
 
 ## Prepare Database
-Create a monitoring user and grant permissions
+Create a database monitoring user e.g.`checkmk` and grant the necessary privileges.
+Agent DB connects via this user to the database and executes queries to retrieve monitoring data.
 
 1. Save or copy the following script and change `MyStrongPW` to your own `StrongPW`
 ```sql
