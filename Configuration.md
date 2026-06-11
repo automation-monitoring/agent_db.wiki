@@ -5,7 +5,7 @@
 - [MSSQL](MSSQL#Prepare-Database)
 - [MySQL/MariaDB](MySQL#prepare-database)
 - [Oracle](Oracle#Prepare-Database)
-- PostgreSQL(Oracle#Prepare-Database)
+- [PostgreSQL](Oracle#Prepare-Database)
 
 ## Add DB Host(s) to your checkmk environment
 If you have the host already configured skip this step.
