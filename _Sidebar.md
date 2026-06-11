@@ -7,7 +7,7 @@
 - [Connection String](connection-string)
 - [Statement Packages](statement-packages)
 - [Custom SQL](custom-sql)
-- Execution Scope
+- [Execution Scope](agent_db.yml#Execution-scope)
 
 ## Database Backends
 - [MSSQL](MSSQL)
