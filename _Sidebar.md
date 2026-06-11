@@ -10,7 +10,7 @@
 
 ## Database Backends
 - [MSSQL](MSSQL)
-- [MySQL and MariaDB](MySQL and MariaDB)
+- [MySQL and MariaDB](MySQL-and-MariaDB)
 - [Oracle](Oracle)
 - [PostgresSQL](PostgresSQL)
 
