@@ -3,6 +3,7 @@
 - [Basic Configuration](Configuration)
 
 ## Extended Configuration
+- [agent_db.yml](agent_db.yml)
 - [Connection String](connection-string)
 - [Statement Packages](statement-packages)
 - [Custom SQL](custom-sql)
