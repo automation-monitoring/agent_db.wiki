@@ -10,4 +10,4 @@ All shipped SQL statements are organized in packages to allow querying different
 
 ## Execution scope
 
-See `execution-scope` for a detailed discussion of this feature. We only describe the configurable parameters here.
+See [Execution scope](execution-scope) for a detailed discussion of this feature. We only describe the configurable parameters here.
