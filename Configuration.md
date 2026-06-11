@@ -3,7 +3,7 @@
 
 ### Create a user for the database backend you would like to monitor
 - [MSSQL](MSSQL#Prepare-Database)
-- [MySQL/MariaDB](MySQL#prepare-database)
+- [MySQL/MariaDB](MySQL-and-MariaDB#prepare-database)
 - [Oracle](Oracle#Prepare-Database)
 - [PostgreSQL](PostgresSQL#Prepare-Database)
 
