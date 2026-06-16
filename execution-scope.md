@@ -1,4 +1,4 @@
-The execution scope allows to define on which particular database the statement should be executed.
+The execution scope allows you to define on which particular database the statement should be executed.
 If undefined, the statement will be executed against all configured / discovered databases. 
 
 # Configuration
@@ -11,7 +11,7 @@ If undefined, the statement will be executed against all configured / discovered
 ```
 
 # Example
-That isn't useful in any cases, for example the mssql version is the same for all databases of the single instance, so it doesn't make sense to query them multiple times.
+This isn't useful in many cases, for example the MSSQL version is the same for all databases of the single instance, so it doesn't make sense to query them multiple times.
 
 ```yaml
     mssql_version:
