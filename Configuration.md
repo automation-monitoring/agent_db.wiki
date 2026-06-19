@@ -21,3 +21,8 @@ In setups with virtual or cluster ip-addresses we recommend to monitor the datab
 ## Create a Checkmk Setup Rule
 ![image](https://github.com/user-attachments/assets/1671c86d-d3d7-45d8-a25b-b8f5d9f8def2)
 
+Select the database backend you like to monitor, for example MSSQL and the level of detail `basic`, `standard`, `performance`
+
+<img width="589" height="582" alt="image" src="https://github.com/user-attachments/assets/5c01bf0a-044f-425e-a229-666050a3d6ca" />
+
+Since version 1.1.0 we ship a default configuration within the mkp package, but you can configure that completely to your own needs, if necessary.
