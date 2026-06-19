@@ -1,6 +1,6 @@
 # Agent DB Wiki
 - [Getting started](Getting-started)
-- [Basic Configuration](Configuration)
+- [Configuration](Configuration)
 
 ## Extended Configuration
 - [agent_db.yml](agent_db.yml)
