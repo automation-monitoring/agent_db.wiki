@@ -1,6 +1,16 @@
-# agent_db.yml
+The agent_db.yml is the central place to customise your database monitoring.
+It allows the user to modify timeouts and caching periods without needing to touch the code. We have opted to keep this out of the GUI configuration, as it is both rather extensive, and usually not modified very frequently and is effective for all special agent rules.
 
-agent_db.yml allows the user to modify timeouts and caching periods without needing to touch the code. We have opted to keep this out of the GUI configuration, as it is both rather extensive, and usually not modified very frequently.
+We provide the default configuration agent_db_default.yml within the folder ~/local/etc. If no other config file exists, that default config will be used. This file shouldn't be edited by users manually!
+If a custom configuration is needed, create a copy of the default config and adjust it to your needs.
+
+```bash
+cp ~/local/etc/agent_db_default.yml to ~/local/etc/agent_db.yml
+```
+
+For backwards compatibility agent_db still looking for `~/etc/agent_db.yml`.
+If it exists that will be used and all other config ignored.
+
 
 ## Default values on the DB level and specific values for single statements
 
