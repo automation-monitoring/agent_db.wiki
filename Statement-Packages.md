@@ -1,4 +1,4 @@
-A statement package is used to summarize statements in [gent_db.yml](https://github.com/automation-monitoring/agent_db/blob/main/etc/agent_db.yml) that are to be executed on the database server. The order of the packages in the ruleset is consistent and as follows:
+A statement package is used to summarize statements in [agent_db.yml](agent_db.yml) that are to be executed on the database server. The order of the packages in the ruleset is consistent and as follows:
 
 ### Default Statement Packages
 <img width="254" height="166" alt="image" src="https://github.com/user-attachments/assets/cdc5afbc-1641-4321-b7cf-0a5134f9d33c" />
