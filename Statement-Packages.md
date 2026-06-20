@@ -10,7 +10,7 @@ A statement package is used to summarize statements in [agent_db.yml](agent_db.y
 <img width="484" height="138" alt="image" src="https://github.com/user-attachments/assets/861cd2a1-3f09-4dce-adae-50ba11678101" />
 
 ### Assignment of Statements Packages
-This is done in the agent_db.yml file. Under the key packages , agent_db expects a list of packages to determine which
+This is done in the agent_db.yml file. Under the key `packages`, agent_db expects a list of packages to determine which
 statements should be executed in the context of a package. This can be either a default package or a custom package. Mixing
 them is not a problem.
 
