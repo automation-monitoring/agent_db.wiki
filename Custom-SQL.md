@@ -54,7 +54,7 @@ Checkmk can now recognize the new custom SQL check(s). As a result, the check is
 <details>
 <summary>Examples</summary>
 
-```bash
+```yaml
 mssql_my_custom_query1:
   separator: sep(0)
   check_header: custom_sql
