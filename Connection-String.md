@@ -11,6 +11,9 @@ backends.
 ### Custom Host Attributes
 You can use custom host attributes to define the connection string directly in the host configuration.
 
+> ⚠️ Since agent_db 1.1.2 the attribute needs **Add to monitoring configuration** enabled, see
+> [Custom Host Attributes](custom-host-attributes) for the full setup.
+
 To do this, create first the custom host attributes<br>
 <img width="639" height="272" alt="image" src="https://github.com/user-attachments/assets/ae105fc3-bacd-48f7-a803-38ac5032029e" />
 
