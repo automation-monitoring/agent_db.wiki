@@ -3,3 +3,4 @@
 - Execution Scope
 - Custom Host Attributes
 - Integrate CustomSQLs
+- Multiline Custom SQL: one service per result row

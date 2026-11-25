@@ -74,3 +74,6 @@ mssql_count_company_employees:
   unit: Emp. of STARK INDUSTRIES
 ```
 </details>
+
+## One service per result row
+A statement that returns several rows can create one service per row, see [Multiline Custom SQL](multiline-custom-sql) (agent_db 1.2.0 or newer).

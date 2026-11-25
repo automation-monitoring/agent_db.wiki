@@ -8,6 +8,7 @@
 - [Custom Host Attributes](custom-host-attributes)
 - [Statement Packages](statement-packages)
 - [Custom SQL](custom-sql)
+- [Multiline Custom SQL](multiline-custom-sql)
 - [Execution Scope](execution-scope)
 
 ## Database Backends
