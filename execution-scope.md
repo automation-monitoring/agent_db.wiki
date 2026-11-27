@@ -1,17 +1,28 @@
-The execution scope allows you to define on which particular database the statement should be executed.
-If undefined, the statement will be executed against all configured / discovered databases. 
+By default a statement runs on **every database** agent_db connects to: every *Connection String* entry, or every
+database with *Monitor all DBs*. The `execution_scope` of a statement limits that.
 
-# Configuration
+## Configuration
 ```yaml
     <statement_name>:
+      packages: [...]
       execution_scope:
-        connection_string: 
+        connection_string:          # only on these databases (connection strings)
           - <database_1>
           - <database_2>
+        db_hostname:                # only for these Checkmk hosts
+          - <host_name>
 ```
 
-# Example
-This isn't useful in many cases, for example the MSSQL version is the same for all databases of the single instance, so it doesn't make sense to query them multiple times.
+| Key | The statement runs only if... |
+| ------ | ------ |
+| `connection_string` | the current connection string (database) is in the list |
+| `db_hostname` | the Checkmk host name is in the list |
+
+If both are set, both must match.
+
+## Examples
+Server-wide values that are the same for every database should run once. The default configuration runs these
+MSSQL statements only on `master`, e.g.:
 
 ```yaml
     mssql_version:
@@ -19,4 +30,31 @@ This isn't useful in many cases, for example the MSSQL version is the same for a
       execution_scope:
         connection_string:
           - master
+```
+
+SQL Agent jobs are stored in `msdb`, so `mssql_jobs` is limited to `msdb`. It only runs if agent_db connects
+to `msdb` at all, see [MSSQL](MSSQL#monitor-all-dbs).
+
+```yaml
+    mssql_jobs:
+      packages: [standard]
+      execution_scope:
+        connection_string:
+          - msdb
+```
+
+A custom statement only for one database host:
+
+```yaml
+    mssql_count_company_employees:
+      separator: sep(0)
+      check_header: custom_sql
+      item: Count Employees
+      type: number
+      packages: [custom_a]
+      execution_scope:
+        db_hostname:
+          - db-hr01
+        connection_string:
+          - hr
 ```

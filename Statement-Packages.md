@@ -1,36 +1,42 @@
-A statement package is used to summarize statements in [agent_db.yml](agent_db.yml) that are to be executed on the database server. The order of the packages in the ruleset is consistent and as follows:
+A statement package is a name that groups SQL statements. The rule selects packages, the
+[configuration file](Configuration-File) assigns statements to packages. A statement runs if **at least one** of
+its packages is selected in the rule.
 
-### Default Statement Packages
-<img width="254" height="166" alt="image" src="https://github.com/user-attachments/assets/cdc5afbc-1641-4321-b7cf-0a5134f9d33c" />
+This way one configuration serves different monitoring depths: a lightweight availability check for test
+databases, full monitoring with performance counters for production.
 
-###  Specific Statement Packages
-<img width="290" height="99" alt="image" src="https://github.com/user-attachments/assets/ad5b0ead-20ef-4b72-9fa9-21f18083df49" />
+## Packages in the rule
+| Rule field | Packages | Note |
+| ------ | ------ | ------ |
+| Default Statement Packages | `basic`, `standard`, `performance`, `custom_a`, `custom_b`, `custom_c` | All backends. `custom_a/b/c` are empty in the default configuration, for your own statements |
+| Oracle Specific Statement Packages | `oracle_pdb`, `oracle_rac_inst`, `oracle_rac_db` | Oracle only, see [Oracle](Oracle#oracle-specific-statement-packages) |
+| Custom Statement Packages | any name | Free text, e.g. `custom_multiline` or `stark_industries`; must match a name in `packages` of your statements |
 
-###  Custom Statement Packages
-<img width="484" height="138" alt="image" src="https://github.com/user-attachments/assets/861cd2a1-3f09-4dce-adae-50ba11678101" />
+Which statements the default configuration puts into which package: [Services-and-Thresholds](Services-and-Thresholds).
 
-### Assignment of Statements Packages
-This is done in the agent_db.yml file. Under the key `packages`, agent_db expects a list of packages to determine which
-statements should be executed in the context of a package. This can be either a default package or a custom package. Mixing
-them is not a problem.
+## Assign statements to packages
+In `agent_db.yml` every statement has a `packages` list. Default and own package names can be mixed:
 
 ```yaml
-mssql_databases:
-  separator: sep(0)
-  check_header: custom_sql
-  item: Count Databases
-  timeout_sec: 2
-  type: number
-  unit: DBs
-  packages: [basic, standard]
+cmk_mssql:
+  statement_desc:
+    mssql_databases:
+      packages: [basic, standard]
 
-mssql_patch_role_order:
-  separator: sep(0)
-  check_header: custom_sql
-  item: Role Order
-  timeout_sec: 2
-  type: number
-  metric: patch_role_order
-  unit: Order
-  packages: [mssql_clusternode]
+    mssql_patch_role_order:          # own statement, own package
+      separator: sep(0)
+      check_header: custom_sql
+      item: Role Order
+      type: number
+      packages: [mssql_clusternode]
 ```
+
+Select `mssql_clusternode` under *Custom Statement Packages* in the rule of the cluster nodes, and only those
+hosts run the statement.
+
+## Tips
+- Keep the default packages for the shipped statements and put your own statements into `custom_a/b/c` or own
+  names. Then you only have to compare your own lines after an update.
+- One statement can be in several packages; it still runs only once per database.
+- `packages` must be a YAML list. `packages: basic` (a string) or a list item without a space (`-basic`)
+  is not a valid list.
