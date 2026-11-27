@@ -1,1 +1,0 @@
-[Getting started](Getting-started) `->` [Configuration](Configuration) `->` [agent_db.yml](agent_db.yml)

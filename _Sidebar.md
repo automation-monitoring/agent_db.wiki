@@ -1,21 +1,27 @@
-# Agent DB Wiki
-- [Getting started](Getting-started)
-- [Configuration](Configuration)
+# [Agent DB Wiki](Home)
 
-## Extended Configuration
-- [agent_db.yml](agent_db.yml)
-- [Connection String](connection-string)
-- [Custom Host Attributes](custom-host-attributes)
-- [Statement Packages](statement-packages)
-- [Custom SQL](custom-sql)
-- [Multiline Custom SQL](multiline-custom-sql)
-- [Execution Scope](execution-scope)
+**1 Getting started**
+- [Requirements](Requirements)
+- [Installation](Installation)
+- [Quick-Start](Quick-Start)
 
-## Database Backends
-- [MSSQL](MSSQL)
-- [MySQL and MariaDB](MySQL-and-MariaDB)
+**2 Monitoring a database**
+- [Rule reference](Rule-Reference)
 - [Oracle](Oracle)
-- [PostgresSQL](PostgresSQL)
+- [MSSQL](MSSQL)
+- [PostgreSQL](PostgreSQL)
+- [MySQL / MariaDB](MySQL-and-MariaDB)
+- [Services and thresholds](Services-and-Thresholds)
+- [Custom host attributes](Custom-Host-Attributes)
 
-## Q&A
-- [Known Issues](Known-Issues)
+**3 Advanced**
+- [Configuration file](Configuration-File)
+- [Statement packages](Statement-Packages)
+- [Custom SQL](Custom-SQL)
+- [Multiline custom SQL](Multiline-Custom-SQL)
+- [Execution scope](Execution-Scope)
+- [Caching and SQL versions](Caching-and-SQL-Versions)
+
+**Help**
+- [Troubleshooting](Troubleshooting)
+- [Changelog](Changelog)
