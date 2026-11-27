@@ -1,6 +1,0 @@
-- Details: How to use the main config yaml
-- Statement Packages
-- Execution Scope
-- Custom Host Attributes
-- Integrate CustomSQLs
-- Multiline Custom SQL: one service per result row
