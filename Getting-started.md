@@ -7,10 +7,11 @@ Download current MKP Version from GitHub
 
 ### `CMD` Checkmk Raw / Community  
 
-Install agent_db
+Install the latest agent_db version (to install a specific version set it by hand, e.g. `agent_db_version=1.1.4`)
 ```bash
-agent_db_version=1.1.1
-cd ~/tmp;curl -L -O https://github.com/automation-monitoring/agent_db/raw/refs/heads/main/mkps/agent_db-$agent_db_version.mkp
+agent_db_version=$(curl -s https://api.github.com/repos/automation-monitoring/agent_db/contents/mkps | grep -o 'agent_db-[0-9.]*\.mkp' | sed 's/^agent_db-//;s/\.mkp$//' | sort -uV | tail -1)
+echo "agent_db $agent_db_version"
+cd ~/tmp;curl -fL -O https://github.com/automation-monitoring/agent_db/raw/refs/heads/main/mkps/agent_db-$agent_db_version.mkp
 mkp add agent_db-$agent_db_version.mkp
 mkp enable agent_db $agent_db_version
 ```
