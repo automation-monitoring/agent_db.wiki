@@ -1,9 +1,9 @@
-A normal [custom SQL](custom-sql) statement creates **one** service: the item name is static (`item`) and only
+A normal [custom SQL](Custom-SQL) statement creates **one** service: the item name is static (`item`) and only
 the first row of the result is evaluated. In **multiline mode** agent_db creates **one service per result
 row** instead, e.g. one value per category, queue, tenant or table. One statement is enough, no need for a
 separate statement with a hard coded filter for every category.
 
-> 💡 Requires agent_db **1.2.0** or newer. Thanks to [maxiking203](https://github.com/maxiking203) for the
+> 💡 Since agent_db **1.2.0**. Thanks to [maxiking203](https://github.com/maxiking203) for the
 > contribution.
 
 ## 1. Write the statement
@@ -16,6 +16,7 @@ select name, population from city order by name
 ```
 
 ## 2. Configure it in agent_db.yml
+In your own [configuration file](Configuration-File).
 Multiline mode is switched on when **both** `item_columns` and `value_column` are set. A static `item` is
 ignored then.
 

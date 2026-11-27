@@ -1,7 +1,7 @@
 Custom host attributes let you keep **one** agent_db rule for many database hosts and set only the
 values that differ (connection string, port, ...) directly on the host or folder.
 
-> 💡 Requires agent_db **1.1.2** or newer. Older versions read the attribute through the Checkmk REST API and fail
+> 💡 Since agent_db **1.1.2**. Older versions read the attribute through the Checkmk REST API and fail
 > on sites created with Checkmk 2.4 or newer (`401 Client Error: UNAUTHORIZED`).
 
 ## 1. Create the custom host attribute
@@ -36,7 +36,7 @@ In the `Database Special Agent` rule (search for it in the Setup menu) enter `<<
 
 | Rule field | Example |
 | ------ | ------ |
-| Connection String | `<<db_cstr>>` (see [Connection String](connection-string)) |
+| Connection String | `<<db_cstr>>` (see [Rule-Reference](Rule-Reference#connection-string)) |
 | TCP Port (in `Database Backend`) | `<<db_port>>` |
 | Instance (in `Database Backend`) | `<<db_instance>>` |
 | User | `<<db_user>>` |
