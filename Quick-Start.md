@@ -1,79 +1,87 @@
-From zero to the first database services in 5 steps. You need a working [installation](Installation) and,
-for Oracle, the [Instant Client](Requirements#oracle-only-oracle-instant-client).
+Your first database in Checkmk with agent_db, step by step. The example is **PostgreSQL**. For the other
+backends the steps are the same; only a few values differ, see [Oracle](Oracle), [MSSQL](MSSQL) and
+[MySQL / MariaDB](MySQL-and-MariaDB).
 
-Values you need per backend:
+What you need:
+- agent_db [installed](Installation).
+- A PostgreSQL user for monitoring, with user name and password. Your DBA creates it with the script on the
+  [PostgreSQL](PostgreSQL#for-your-dba) page.
 
-| Backend | Port | Connection String | DBA script |
-| ------ | ------ | ------ | ------ |
-| Oracle | 1521 | **required**: service name (or SID) of the database or PDB, e.g. `ORCLPDB1` | [Oracle](Oracle#for-your-dba) |
-| MSSQL | 1433 | optional, default `master` | [MSSQL](MSSQL#for-your-dba) |
-| PostgreSQL | 5432 | optional, default `postgres` | [PostgreSQL](PostgreSQL#for-your-dba) |
-| MySQL / MariaDB | 3306 | optional, default `mysql` | [MySQL / MariaDB](MySQL-and-MariaDB#for-your-dba) |
+## 1. Check that agent_db is installed
+In the Checkmk menu `Setup`, type `Database Special` into the search field. You see the rule
+**Database Special Agent**.
 
-## 1. Get a monitoring user
-Send the *For your DBA* section of your backend (table above) to your DBA, or run it yourself. You get back a
-user name and a password, and the database accepts logins from the Checkmk server.
+![Setup search finds the rule Database Special Agent](https://github.com/user-attachments/assets/1671c86d-d3d7-45d8-a25b-b8f5d9f8def2)
 
-## 2. Create the host
+No result? Then agent_db isn't installed or the changes aren't activated yet, see [Installation](Installation).
+
+## 2. Add the database server as host
 `Setup > Hosts > Add host`
-- **Host name:** the database server or listener, e.g. `db-prod01`.
-- **IPv4 address:** its address, unless the host name resolves in DNS.
-- **Monitoring agents > Checkmk agent / API integrations:** `Configured API integrations, no Checkmk agent`.
-  If a Checkmk agent already runs on that server, keep `API integrations if configured, else Checkmk agent`.
 
-> 💡 For virtual or cluster IP addresses (listeners, availability groups, RAC SCAN), create an own host for
-> the database and keep the database servers as separate hosts. Even complex setups with several listeners
-> stay clear this way.
+1. **Host name:** a name for your database server, here `db-postgres01`.
+2. **IPv4 address:** tick it and enter the address of the database server (not needed if the host name is in
+   DNS).
+3. **Checkmk agent / API integrations:** tick it and choose `Configured API integrations, no Checkmk agent`.
+4. Click **Save & view folder**.
 
-## 3. Create the rule
-`Setup > Agents > Other integrations > Database Special Agent` (or search for `Database Special Agent` in the
-Setup menu) and `Add rule`:
+![Add host: host name, IPv4 address and "Configured API integrations, no Checkmk agent"](images/qs-add-host.png)
+
+## 3. Create the agent_db rule
+Open the rule from step 1 (`Setup > Agents > Other integrations > Database Special Agent`) and click
+**Add rule**.
+
+![Rule page Database Special Agent with the button Add rule](images/qs-rule-add.png)
+
+Under **Value**, choose the **Database Backend** `Postgres`:
+
+![Database Backend: choose Postgres](images/qs-rule-backend.png)
+
+Fill in these fields, leave everything else as it is:
 
 | Field | Value |
 | ------ | ------ |
-| Database Backend | your backend, e.g. `Postgres` |
-| TCP Port | port of the listener (prefilled with the default) |
-| Default Statement Packages | **tick the field**, then select **`Basic` and `Standard`** |
-| Connection String | Oracle: the service name; the others: leave it out to use the default database |
-| User / Password | the monitoring user from step 1 |
-| Loglevel | keep `Error` |
-| Conditions > Explicit hosts | your host from step 2 |
+| TCP Port | The port of your PostgreSQL, usually `5432` (here `5437`) |
+| Default Statement Packages | Tick it, then tick **Basic** (Standard is already ticked) |
+| User | The monitoring user, here `cmk_wiki` |
+| Password | Its password |
 
-> ⚠️ *Default Statement Packages* is off in a new rule. Without it no package is selected and agent_db only
-> checks the login. Once ticked, only `Standard` is preselected.
+![Rule values: Postgres, port, packages Basic and Standard, user and password](images/qs-rule-values.png)
 
-![Rule Database Special Agent for PostgreSQL with the packages Basic and Standard](images/rule-postgres-quick-start.png)
+Scroll down to **Conditions**, tick **Explicit hosts** and choose your host `db-postgres01`:
 
-Save. Every field is explained in the [Rule-Reference](Rule-Reference).
+![Conditions: Explicit hosts db-postgres01](images/qs-rule-conditions.png)
 
-## 4. Activate and discover
-1. Activate the changes.
-2. Open the host and run the service discovery (`Run service discovery`), then `Accept all`.
-3. Activate the changes again.
+Click **Save** at the top of the page.
 
-## 5. Check the result
-After one check interval (1 minute) you see at least these two services per database:
+## 4. Activate the changes
+Open `Setup > Activate pending changes` and click **Activate on selected sites**.
 
-| Service | Meaning |
-| ------ | ------ |
-| `<prefix> DB Connect <database>`, e.g. `PostgreSQL DB Connect postgres` | login works, connection time |
-| `Agent DB Stats <database>` | all SQL statements ran, runtime per statement |
+![Activate pending changes: new host and new rule](images/qs-activate.png)
 
-![Services of a MySQL host with the packages Basic and Standard](images/services-mysql-quick-start.png)
+## 5. Find the services
+Open the host (`Setup > Hosts`, click `db-postgres01`) and click **Save & run service discovery**.
+agent_db logs on to the database and finds about 20 services. Click **Accept all**.
 
-The prefix is `ORA`, `MSSQL`, `PostgreSQL` or `MySQL`. With `Basic` and `Standard` you get between about 10
-(MySQL) and 90 (MSSQL) services per database; the full list is in
-[Services-and-Thresholds](Services-and-Thresholds).
+![Service discovery: all data sources OK, 22 services found](images/qs-discovery.png)
 
-Is `DB Connect` CRIT, or are no services found? See [Troubleshooting](Troubleshooting).
+Activate the changes again, as in step 4.
 
-> ⚠️ **PostgreSQL with `Basic`:** the package also contains the example statement `postgres_select_cities`,
-> which reads a table `city`. On a database without this table, `Agent DB Stats` goes CRIT with
-> `postgres_select_cities: relation "city" does not exist`. Remove the example from your configuration as
-> described in [Configuration-File](Configuration-File#remove-the-example-statements).
+## 6. Done
+After a minute, `Monitor > All hosts > db-postgres01` shows your PostgreSQL database:
+
+![Services of db-postgres01: PostgreSQL monitored by agent_db, all OK](images/qs-services-postgres.png)
+
+Two services show that agent_db itself works:
+- **PostgreSQL DB Connect postgres:** the login works; it shows how long it took.
+- **Agent DB Stats postgres:** all SQL statements ran.
+
+## Something doesn't work?
+- Service discovery shows an error, or `DB Connect` is CRIT: open the service, the details contain the database
+  error, e.g. a wrong password or a blocked port. See [Troubleshooting](Troubleshooting).
+- Only very few services: check that **Basic** is ticked in the rule.
 
 ## Next steps
+- Other backends: [Oracle](Oracle), [MSSQL](MSSQL), [MySQL / MariaDB](MySQL-and-MariaDB)
+- All rule fields: [Rule-Reference](Rule-Reference)
 - Thresholds: [Services-and-Thresholds](Services-and-Thresholds)
-- Many databases with one rule: [Custom-Host-Attributes](Custom-Host-Attributes)
-- All databases of a server (MSSQL, PostgreSQL): `Monitor all DBs` in the [Rule-Reference](Rule-Reference#monitor-all-dbs)
-- Own SQL statements as services: [Custom-SQL](Custom-SQL)
+- One rule for many databases: [Custom-Host-Attributes](Custom-Host-Attributes)
