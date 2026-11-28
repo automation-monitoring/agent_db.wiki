@@ -58,6 +58,8 @@ configuration.
 ## Statements fail (Agent DB Stats CRIT)
 The details show which statement failed and why:
 
+![Agent DB Stats CRIT: postgres_select_cities failed](images/agent-db-stats-statement-failed.png)
+
 | Error | Cause and fix |
 | ------ | ------ |
 | `postgres_select_cities: relation "city" does not exist` | Example statement of the default configuration, see [Configuration-File](Configuration-File#remove-the-example-statements) |
@@ -66,8 +68,9 @@ The details show which statement failed and why:
 | `column '...' not found in result columns` | [Multiline-Custom-SQL](Multiline-Custom-SQL#troubleshooting) configuration error |
 
 ## Fewer services than expected
-- **Packages:** with only `Standard` (the preselected value), PostgreSQL only gets the locks. Select `Basic`
-  too, see [Services-and-Thresholds](Services-and-Thresholds).
+- **Packages:** if *Default Statement Packages* isn't ticked in the rule, no statement runs. With only
+  `Standard` (the preselected value), PostgreSQL only gets the locks. Select `Basic` too, see
+  [Services-and-Thresholds](Services-and-Thresholds).
 - **Discovery:** after changing packages, connection strings or *Monitor all DBs*, run a service discovery.
 - **MSSQL SQL Agent jobs:** add `msdb` to the *Connection String* or use *Monitor all DBs*.
 - **Oracle PDB user:** a local PDB user doesn't see instance-wide values; use a CDB common user, see

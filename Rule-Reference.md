@@ -12,7 +12,7 @@ Choose the backend. The fields below depend on it.
 | TCP Port | all | Port of the listener. Prefilled with the default: Oracle 1521, MSSQL 1433, PostgreSQL 5432, MySQL 3306 |
 | Instance | MSSQL | Name of a **named instance**. Leave it empty for the default instance and for availability group listeners, see [MSSQL](MSSQL#named-instances) |
 | ASM Credentials | Oracle | User and password for Oracle ASM, see [Oracle](Oracle#asm) |
-| Default Statement Packages | all | Which statements run: `Basic`, `Standard`, `Performance`, `Custom Package A/B/C`. Preselected: `Standard`. See below |
+| Default Statement Packages | all | Which statements run: `Basic`, `Standard`, `Performance`, `Custom Package A/B/C`. Off in a new rule (= no package, only the login is checked); when ticked, `Standard` is preselected. See below |
 | Oracle Specific Statement Packages | Oracle | `Oracle Pluggable Database`, `Oracle RAC Instance (Node)`, `Oracle RAC Database (Cluster)`, see [Oracle](Oracle) |
 | Custom Statement Packages | all | Free package names from your [agent_db.yml](Configuration-File), e.g. `custom_multiline` |
 | Monitor all DBs | MSSQL, PostgreSQL | Monitor every database of the server, see below |
