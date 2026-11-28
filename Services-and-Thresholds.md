@@ -119,16 +119,15 @@ connections, bloat and vacuum/analyze only cover the databases agent_db connects
 The replica service only appears on a replica.
 
 ## Example statements in the default configuration
-The default configuration contains a few [custom SQL](Custom-SQL) examples. Some are in the package `basic`
-and appear as services:
+The default configuration contains a few [custom SQL](Custom-SQL) examples. They are not active: enter the
+package `examples` under *Custom Statement Packages* in the rule to try them (since 1.2.1; before they were in
+`basic`).
 
 | Service | Statement | Package | Note |
 | ------ | ------ | ------ | ------ |
-| `MySQL Custom Count Databases` | mysql_count_databases | basic | number of databases |
-| `MySQL Custom Table Comments` | mysql_table_comments | basic | table comments, always OK |
-| `PostgreSQL Custom Count Tables` | postgres_cus_count_tables | basic | number of tables |
-| `PostgreSQL Custom City population` | postgres_select_cities | basic | ⚠️ needs a table `city`, otherwise `Agent DB Stats` is CRIT |
+| `MySQL Custom Count Databases` | mysql_count_databases | examples | number of databases |
+| `MySQL Custom Table Comments` | mysql_table_comments | examples | table comments, always OK |
+| `PostgreSQL Custom Count Tables` | postgres_cus_count_tables | examples | number of tables |
+| `PostgreSQL Custom City population` | postgres_select_cities | examples | needs a table `city`, otherwise `Agent DB Stats` is CRIT |
 | `PostgreSQL Custom City <name>` | postgres_select_cities_multiline | custom_multiline | [Multiline-Custom-SQL](Multiline-Custom-SQL) example |
-| `MSSQL Custom Count Employees` | mssql_count_company_employees | stark_industries | example only, never active |
-
-To remove them, see [Configuration-File](Configuration-File#remove-the-example-statements).
+| `MSSQL Custom Count Employees` | mssql_count_company_employees | stark_industries | example only |

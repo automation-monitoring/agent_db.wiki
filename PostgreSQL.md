@@ -46,9 +46,8 @@ Rule: [Quick-Start](Quick-Start) with these PostgreSQL values:
 Services are named `PostgreSQL ... MAIN/<database>`: `MAIN` is the instance name, always the same.
 Full list: [Services-and-Thresholds](Services-and-Thresholds#postgresql).
 
-> ⚠️ `Basic` contains the example statement `postgres_select_cities`. Remove it as described in
-> [Configuration-File](Configuration-File#remove-the-example-statements), otherwise `Agent DB Stats` is CRIT on
-> databases without a table `city`.
+> ⚠️ Before agent_db 1.2.1, `Basic` contained the example statement `postgres_select_cities`, which makes
+> `Agent DB Stats` CRIT on databases without a table `city`. Update to 1.2.1 or newer, see [Changelog](Changelog).
 
 ### Which databases?
 Server-wide values (sessions, version, size and statistics of all databases) come from any connection.

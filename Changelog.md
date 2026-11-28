@@ -4,6 +4,7 @@ version and the new one.
 ## Upgrade notes
 | Version | What to do |
 | ------ | ------ |
+| 1.2.1 | The custom SQL examples (`PostgreSQL Custom City population`, `PostgreSQL Custom Count Tables`, `MySQL Custom Count Databases`, `MySQL Custom Table Comments`) are no longer in `basic` but in the new package `examples`: their services vanish, remove them with a service discovery, or add `examples` under *Custom Statement Packages* to keep them. Own configuration file: nothing changes |
 | 1.2.0 | Nothing. New example `postgres_select_cities_multiline` in the default configuration (package `custom_multiline`, not active). Own configuration: take it over if you want it |
 | 1.1.2 | **Custom host attributes:** enable *Add to monitoring configuration* on every attribute used as `<<attribute>>` in a rule, then activate changes, see [Custom-Host-Attributes](Custom-Host-Attributes) |
 | 1.1.1 | The default configuration moved to `~/local/lib/python3/cmk_addons/plugins/agent_db/etc/agent_db_default.yml`. Keep own changes in `~/local/etc/agent_db.yml`, see [Configuration-File](Configuration-File) |
@@ -13,6 +14,7 @@ version and the new one.
 ## Versions
 | Version | Changes |
 | ------- | ------- |
+| 1.2.1 | Custom SQL examples (City population, Count Tables, Count Databases, Table Comments) moved from basic to the new package examples, no more CRIT Agent DB Stats on databases without table city; Fix packages list of postgres_txn_wraparound; README links to the wiki Quick-Start |
 | 1.2.0 | Multiline custom SQL: one service per result row via item_columns and value_column (column index or name), contributed by maxiking203; Multiline configuration errors are shown in Agent DB Stats; New example postgres_select_cities_multiline (package custom_multiline) |
 | 1.1.4 | Description as Markdown table without HTML markup for Checkmk Exchange |
 | 1.1.3 | Use current Checkmk label "Add to monitoring configuration" in custom host attribute hints; Shorten description for Checkmk Exchange (max 5000 chars), newest version first |

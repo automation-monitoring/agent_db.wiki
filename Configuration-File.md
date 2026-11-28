@@ -70,20 +70,11 @@ The SQL text itself is in `~/local/share/check_mk/agents/db/<backend>/sql/<state
 
 ## Common changes
 
-### Remove the example statements
-The default configuration contains [example statements](Services-and-Thresholds#example-statements-in-the-default-configuration).
-`postgres_select_cities` in `basic` makes `Agent DB Stats` CRIT on every PostgreSQL database without a table
-`city`. In your own configuration, delete the statement or move it to an unused package:
-
-```yaml
-    postgres_select_cities:
-      ...
-      packages:
-        - custom_examples           # was: basic
-```
-
-Do the same with the other examples you don't want (`postgres_cus_count_tables`, `mysql_count_databases`,
-`mysql_table_comments`). Then run a service discovery to remove their services.
+### Try the example statements
+The default configuration contains a few [example statements](Services-and-Thresholds#example-statements-in-the-default-configuration)
+in the package `examples`. To try them, enter `examples` under *Custom Statement Packages* in the rule; no
+change of the configuration file is needed. Before agent_db 1.2.1 they were part of `basic`; in an own
+configuration file from that time, move them to `examples` (see [Changelog](Changelog)).
 
 ### Move a statement to another package
 Change its `packages` list, e.g. add `standard` to `postgres_stat_database` so it also runs with `Standard`

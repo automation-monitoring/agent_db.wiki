@@ -62,7 +62,7 @@ The details show which statement failed and why:
 
 | Error | Cause and fix |
 | ------ | ------ |
-| `postgres_select_cities: relation "city" does not exist` | Example statement of the default configuration, see [Configuration-File](Configuration-File#remove-the-example-statements) |
+| `postgres_select_cities: relation "city" does not exist` | Example statement: in `basic` before agent_db 1.2.1, now in the package `examples`. Update agent_db, or remove `examples` from the rule |
 | `permission denied ...`, `ORA-00942: table or view does not exist`, `The SELECT permission was denied ...` | The monitoring user lacks a privilege: compare with the DBA script of the backend page |
 | `... timeout ...` | The statement took longer than `timeout_sec`; raise it in your [Configuration-File](Configuration-File) |
 | `column '...' not found in result columns` | [Multiline-Custom-SQL](Multiline-Custom-SQL#troubleshooting) configuration error |
