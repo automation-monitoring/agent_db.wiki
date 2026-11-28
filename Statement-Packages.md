@@ -9,7 +9,7 @@ databases, full monitoring with performance counters for production.
 | Rule field | Packages | Note |
 | ------ | ------ | ------ |
 | Default Statement Packages | `basic`, `standard`, `performance`, `custom_a`, `custom_b`, `custom_c` | All backends. `custom_a/b/c` are empty in the default configuration, for your own statements |
-| Oracle Specific Statement Packages | `oracle_pdb`, `oracle_rac_inst`, `oracle_rac_db` | Oracle only, see [Oracle](Oracle#oracle-specific-statement-packages) |
+| Oracle Specific Statement Packages | `oracle_pdb`, `oracle_rac_inst`, `oracle_rac_db` | Oracle only, see [Oracle](Oracle#rac) |
 | Custom Statement Packages | any name | Free text, e.g. `examples` (the shipped custom SQL examples) or `custom_multiline`; must match a name in `packages` of your statements |
 
 Which statements the default configuration puts into which package: [Services-and-Thresholds](Services-and-Thresholds).

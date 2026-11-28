@@ -35,7 +35,7 @@ configuration* is off. See [Custom-Host-Attributes](Custom-Host-Attributes#troub
 ```
 [special_db] Agent exited with code 1: No DB connect string provided. Please define either via Checkmk ruleset or custom host attribute.
 ```
-Oracle needs a *Connection String* (service name), see [Oracle](Oracle#in-checkmk).
+Oracle needs a *Connection String* (service name), see [Oracle](Oracle#2-create-the-agent_db-rule).
 
 ```
 DPI-1047: Cannot locate a 64-bit Oracle Client library
