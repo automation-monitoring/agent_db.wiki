@@ -33,11 +33,16 @@ Setup menu) and `Add rule`:
 | ------ | ------ |
 | Database Backend | your backend, e.g. `Postgres` |
 | TCP Port | port of the listener (prefilled with the default) |
-| Default Statement Packages | **`Basic` and `Standard`** (only `Standard` is preselected) |
+| Default Statement Packages | **tick the field**, then select **`Basic` and `Standard`** |
 | Connection String | Oracle: the service name; the others: leave it out to use the default database |
 | User / Password | the monitoring user from step 1 |
 | Loglevel | keep `Error` |
 | Conditions > Explicit hosts | your host from step 2 |
+
+> ⚠️ *Default Statement Packages* is off in a new rule. Without it no package is selected and agent_db only
+> checks the login. Once ticked, only `Standard` is preselected.
+
+![Rule Database Special Agent for PostgreSQL with the packages Basic and Standard](images/rule-postgres-quick-start.png)
 
 Save. Every field is explained in the [Rule-Reference](Rule-Reference).
 
@@ -53,6 +58,8 @@ After one check interval (1 minute) you see at least these two services per data
 | ------ | ------ |
 | `<prefix> DB Connect <database>`, e.g. `PostgreSQL DB Connect postgres` | login works, connection time |
 | `Agent DB Stats <database>` | all SQL statements ran, runtime per statement |
+
+![Services of a MySQL host with the packages Basic and Standard](images/services-mysql-quick-start.png)
 
 The prefix is `ORA`, `MSSQL`, `PostgreSQL` or `MySQL`. With `Basic` and `Standard` you get between about 10
 (MySQL) and 90 (MSSQL) services per database; the full list is in
