@@ -41,6 +41,7 @@ cmk_postgres:
 - Run a service discovery: the new service is `PostgreSQL Custom Open Orders`.
 
 ## Parameters
+
 | Parameter | Required | Description |
 | ------ | ------ | ------ |
 | `check_header` | yes | `custom_sql` |
@@ -55,6 +56,7 @@ cmk_postgres:
 | `execution_scope` | no | Only on some databases or hosts, see [Execution-Scope](Execution-Scope) |
 
 ## Types and thresholds
+
 | `type` | Service | Thresholds |
 | ------ | ------ | ------ |
 | `number` | Shows the value (with `unit`) and the metric | Rule **Custom SQL: Number**: upper and/or lower levels |

@@ -6,6 +6,7 @@ This way one configuration serves different monitoring depths: a lightweight ava
 databases, full monitoring with performance counters for production.
 
 ## Packages in the rule
+
 | Rule field | Packages | Note |
 | ------ | ------ | ------ |
 | Default Statement Packages | `basic`, `standard`, `performance`, `custom_a`, `custom_b`, `custom_c` | All backends. `custom_a/b/c` are empty in the default configuration, for your own statements |

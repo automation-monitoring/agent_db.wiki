@@ -2,6 +2,7 @@ How to update: [Installation](Installation#update). Read the upgrade notes of ev
 version and the new one.
 
 ## Upgrade notes
+
 | Version | What to do |
 | ------ | ------ |
 | 1.2.1 | The custom SQL examples (`PostgreSQL Custom City population`, `PostgreSQL Custom Count Tables`, `MySQL Custom Count Databases`, `MySQL Custom Table Comments`) are no longer in `basic` but in the new package `examples`: their services vanish, remove them with a service discovery, or add `examples` under *Custom Statement Packages* to keep them. Own configuration file: nothing changes |
@@ -12,6 +13,7 @@ version and the new one.
 | 1.0.0 | Requires Checkmk 2.4 or newer in practice; stay on 0.10.x with Checkmk 2.3 |
 
 ## Versions
+
 | Version | Changes |
 | ------- | ------- |
 | 1.2.1 | Custom SQL examples (City population, Count Tables, Count Databases, Table Comments) moved from basic to the new package examples, no more CRIT Agent DB Stats on databases without table city; Fix packages list of postgres_txn_wraparound; README links to the wiki Quick-Start |

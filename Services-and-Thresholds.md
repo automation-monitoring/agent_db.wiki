@@ -19,6 +19,7 @@ agent_db adds four own rules:
 The item of the first two rules is the database name (connection string), e.g. `master` or `FREEPDB1`.
 
 ## Services of every database
+
 | Service | Meaning |
 | ------ | ------ |
 | `<prefix> DB Connect <database>` | Login and connection time. `<prefix>`: `ORA`, `MSSQL`, `PostgreSQL`, `MySQL` |
@@ -52,6 +53,7 @@ features in use.
 RMAN, recovery area, Data Guard and ASM services only appear if the database uses these features.
 
 ## MSSQL
+
 | Service | Statement | Packages | Rule |
 | ------ | ------ | ------ | ------ |
 | `MSSQL DB <db> Database` | mssql_databases | basic, standard | MSSQL databases properties |

@@ -42,11 +42,13 @@ cmk_oracle:                         # backend: cmk_oracle, cmk_mssql, cmk_postgr
 ```
 
 ### Global keys
+
 | Key | Description |
 | ------ | ------ |
 | `db_cursor_timeout_sec` | Timeout in seconds to connect to the database. If the connection isn't ready in time, no statement runs and `DB Connect` is CRIT |
 
 ### Backend keys
+
 | Key | Description |
 | ------ | ------ |
 | `default_separator` | Separator of the agent section for statements without own `separator`, e.g. `sep(124)` (`\|`), `sep(59)` (`;`), `sep(0)`, or `null` (whitespace) |
@@ -54,6 +56,7 @@ cmk_oracle:                         # backend: cmk_oracle, cmk_mssql, cmk_postgr
 | `statement_desc` | The statements, see below |
 
 ### Statement keys
+
 | Key | Description |
 | ------ | ------ |
 | `packages` | **Required.** List of [packages](Statement-Packages) the statement belongs to. It runs if one of them is selected in the rule. Always a YAML list: `[basic]` or one `- basic` per line |

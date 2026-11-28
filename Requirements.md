@@ -1,6 +1,7 @@
 Check these points before you install agent_db.
 
 ## Checkmk
+
 | | |
 | ------ | ------ |
 | Versions | Tested with **Checkmk 2.4 and 2.5** |

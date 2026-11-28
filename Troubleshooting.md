@@ -16,6 +16,7 @@ Work through these from top to bottom:
    the changes) to see every statement; set it back to `Error` afterwards.
 
 ## Connection errors (DB Connect CRIT)
+
 | Error in the service details | Cause and fix |
 | ------ | ------ |
 | `connection to server at "...", port 5432 failed: timeout expired` (PostgreSQL), `Port ... reachable from checkmk server?` | No network connection: wrong port, firewall, listener not listening on that address |

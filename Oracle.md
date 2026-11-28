@@ -113,6 +113,7 @@ failover addresses or special connect data:
 ```
 
 ### RAC
+
 | Package | Use it for |
 | ------ | ------ |
 | Oracle RAC Instance (Node) | The rule of **each RAC node**: instance values like sessions, undo, locks, RMAN, recovery |
